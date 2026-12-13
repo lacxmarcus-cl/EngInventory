@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+build/work/
+dist/
+*.db
+*.db-wal
+*.db-shm

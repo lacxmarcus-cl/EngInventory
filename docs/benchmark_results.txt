@@ -1,0 +1,36 @@
+Generated 8,000 items (SQLite write + in-memory indexing): 304 ms
+Start-up load of 8,000 items from SQLite into memory: 475 ms
+
+=== Lookup of one Item ID in 5,000 items (average of 300 random lookups) ===
+Linear search                 O(n)        ~2,500 steps     78.03 us   x1 vs linear
+Binary search (sorted array)  O(log n)       ~13 steps      1.48 us   x53 vs linear
+Hash table lookup             O(1)          ~1-2 steps      0.77 us   x101 vs linear
+
+=== Name-prefix search in 5,000 names (Trie vs linear scan) ===
+selective prefix 'oscilloscope 00012'       2 hits  linear    332.9 us | trie      6.7 us | x49.8
+broad prefix 'osc' (many matches)         834 hits  linear    314.9 us | trie    222.1 us | x1.4
+
+=== Live search in the app over 8,000 stored records (ms per search) ===
+name prefix 'oscilloscope 0012'          6 hits  linear    1.931 ms | optimized    0.034 ms | x57.0
+name prefix 'mult'                     471 hits  linear    1.728 ms | optimized    1.130 ms | x1.5
+exact Item ID '4321'                     1 hits  linear    1.757 ms | optimized    0.008 ms | x210.4
+exact serial 'tg-0004321'                1 hits  linear    1.275 ms | optimized    0.008 ms | x168.8
+category 'thermal' only               1333 hits  linear    2.342 ms | optimized    0.947 ms | x2.5
+full A-Z listing                      8000 hits  linear   13.993 ms | optimized    5.084 ms | x2.8
+Note: when a query returns thousands of rows, both builds spend most time just building that list (O(k)).
+
+=== AVL rotation (Guideline 3) ===
+Insert 10, 20 (tree is still balanced):
+    20 (h=1)
+10 (h=2)
+
+Insert 30 -> right-right imbalance at 10 (balance factor -2):
+Rotations performed: left-rotate at 10 (new subtree root 20)
+Tree after the LEFT rotation (20 becomes the root, height 2 instead of 3):
+    30 (h=1)
+20 (h=2)
+    10 (h=1)
+
+Inserting 1..1000 in sorted order: AVL height = 10 (a plain BST would degrade to height 1000); rotations = 990.
+
+A log excerpt is in: /tmp/tmpekcdedxo/logs/app.log (deleted when this script exits)
