@@ -11,3 +11,4 @@ from .trie import Trie
 
 __all__ = ["AVLTree", "binary_search", "lower_bound", "upper_bound", "FIFOQueue", "HashTable",
            "DoublyLinkedList", "ListNode", "MinHeap", "merge_sort", "Stack", "Trie"]
+#package
