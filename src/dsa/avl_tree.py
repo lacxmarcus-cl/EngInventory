@@ -244,3 +244,4 @@ class AVLTree:
             walk(n.left, depth + 1)
         walk(self._root, 0)
         return "\n".join(lines)
+#package
