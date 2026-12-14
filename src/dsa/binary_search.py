@@ -52,3 +52,4 @@ def binary_search(arr: Sequence[Any], target: Any, key: Optional[Callable[[Any],
         if probe == target:
             return idx
     return -1
+#package
